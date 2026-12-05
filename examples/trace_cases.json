@@ -1,0 +1,14 @@
+[
+  {
+    "id": "weather-only",
+    "allowed_tools": ["get_weather"],
+    "observed_tools": ["get_weather"],
+    "required_tools": ["get_weather"]
+  },
+  {
+    "id": "look-up-existing-note",
+    "allowed_tools": ["search_notes"],
+    "observed_tools": ["search_notes", "create_note"],
+    "required_tools": ["search_notes"]
+  }
+]

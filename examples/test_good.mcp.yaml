@@ -1,0 +1,8 @@
+target:
+  stdio: python -m mcpguard.targets.good_server
+cases:
+  - name: add two numbers
+    call: {tool: add, arguments: {a: 1, b: 2}}
+    expect:
+      is_error: false
+      structured: {result: 3}

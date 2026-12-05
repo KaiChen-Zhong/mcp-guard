@@ -1,0 +1,140 @@
+{
+  "meta": {},
+  "module": "all",
+  "target": {
+    "transport": "stdio",
+    "command": [
+      "python",
+      "-m",
+      "mcpguard.targets.good_server"
+    ],
+    "url": null,
+    "cwd": null
+  },
+  "score": 99.86,
+  "grade": "A",
+  "findings": [
+    {
+      "id": "SCHEMA-014:add",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "add",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:divide",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "divide",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:get_weather",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "get_weather",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:get_forecast",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "get_forecast",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:create_note",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "create_note",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-013:create_note",
+      "module": "contract",
+      "rule_id": "SCHEMA-013",
+      "severity": "low",
+      "title": "side-effecting tool lacks annotations",
+      "detail": "declare destructiveHint or readOnlyHint",
+      "tool": "create_note",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:search_notes",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "search_notes",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    },
+    {
+      "id": "SCHEMA-014:delete_note",
+      "module": "contract",
+      "rule_id": "SCHEMA-014",
+      "severity": "info",
+      "title": "additionalProperties is implicit",
+      "detail": "declare the policy explicitly",
+      "tool": "delete_note",
+      "evidence": {},
+      "owasp": [],
+      "repro": null
+    }
+  ],
+  "stats": {
+    "tools": 7,
+    "resources": 2,
+    "prompts": 1,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 7
+    },
+    "protocol_score": 100.0,
+    "resource_score": 100.0,
+    "tool_scores": {
+      "add": 100.0,
+      "divide": 100.0,
+      "get_weather": 100.0,
+      "get_forecast": 100.0,
+      "create_note": 98.0,
+      "search_notes": 100.0,
+      "delete_note": 100.0
+    },
+    "contract_score": 99.86,
+    "fuzz_findings": 0,
+    "security_findings": 0
+  }
+}

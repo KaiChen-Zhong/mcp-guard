@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><title>MCP-Guard report</title><style>body{font:15px system-ui;max-width:1100px;margin:40px auto;padding:0 20px;color:#18202a}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:9px;text-align:left}th{background:#f4f6f8}.score{font-size:22px}</style><h1>MCP-Guard all report</h1><p class='score'>99.86/100 · Grade A</p><h2>Findings (8)</h2><table><thead><tr><th>Severity</th><th>Rule</th><th>Tool</th><th>Finding</th><th>Detail</th></tr></thead><tbody><tr><td>info</td><td>SCHEMA-014</td><td>add</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>divide</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>get_weather</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>get_forecast</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>create_note</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>low</td><td>SCHEMA-013</td><td>create_note</td><td>side-effecting tool lacks annotations</td><td>declare destructiveHint or readOnlyHint</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>search_notes</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr><tr><td>info</td><td>SCHEMA-014</td><td>delete_note</td><td>additionalProperties is implicit</td><td>declare the policy explicitly</td></tr></tbody></table><h2>Statistics</h2><pre>{
+  &quot;tools&quot;: 7,
+  &quot;resources&quot;: 2,
+  &quot;prompts&quot;: 1,
+  &quot;findings_by_severity&quot;: {
+    &quot;critical&quot;: 0,
+    &quot;high&quot;: 0,
+    &quot;medium&quot;: 0,
+    &quot;low&quot;: 1,
+    &quot;info&quot;: 7
+  },
+  &quot;protocol_score&quot;: 100.0,
+  &quot;resource_score&quot;: 100.0,
+  &quot;tool_scores&quot;: {
+    &quot;add&quot;: 100.0,
+    &quot;divide&quot;: 100.0,
+    &quot;get_weather&quot;: 100.0,
+    &quot;get_forecast&quot;: 100.0,
+    &quot;create_note&quot;: 98.0,
+    &quot;search_notes&quot;: 100.0,
+    &quot;delete_note&quot;: 100.0
+  },
+  &quot;contract_score&quot;: 99.86,
+  &quot;fuzz_findings&quot;: 0,
+  &quot;security_findings&quot;: 0
+}</pre>

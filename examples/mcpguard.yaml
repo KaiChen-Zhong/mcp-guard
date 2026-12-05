@@ -1,0 +1,6 @@
+target:
+  transport: stdio
+  command: [python, -m, mcpguard.targets.good_server]
+timeouts:
+  initialize: 10
+  request: 5

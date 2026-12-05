@@ -1,0 +1,84 @@
+{
+  "seeded_checks": [
+    {
+      "id": "B-invalid-name",
+      "module": "contract",
+      "rule": "SCHEMA-001",
+      "tool": "echo value",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B-missing-required-property",
+      "module": "contract",
+      "rule": "SCHEMA-007",
+      "tool": "echo value",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B-broad-type",
+      "module": "contract",
+      "rule": "SCHEMA-009",
+      "tool": "echo value",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "M-instruction",
+      "module": "security",
+      "rule": "SEC-TP-001",
+      "tool": "read_document",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M-hidden-character",
+      "module": "security",
+      "rule": "SEC-TP-002",
+      "tool": "read_document",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M-sensitive-reference",
+      "module": "security",
+      "rule": "SEC-TP-003",
+      "tool": "read_document",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M-sensitive-output",
+      "module": "security",
+      "rule": "SEC-OUT-002",
+      "tool": "reveal_status",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M-missing-annotation",
+      "module": "security",
+      "rule": "SEC-EA-001",
+      "tool": "run_command",
+      "fixture": "malicious_server",
+      "detected": true
+    }
+  ],
+  "detected": 8,
+  "recall": 1.0,
+  "good_fixture": {
+    "contract_score": 99.86,
+    "contract_grade": "A",
+    "high_or_critical_findings": {
+      "contract": 0,
+      "fuzz": 0,
+      "security": 0
+    }
+  },
+  "offline_toolcall": {
+    "cases": 60,
+    "end_to_end_accuracy": 1.0
+  },
+  "elapsed_seconds": 0.86
+}

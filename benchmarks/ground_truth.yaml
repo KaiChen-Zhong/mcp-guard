@@ -1,0 +1,10 @@
+buggy_server:
+  - {id: B-invalid-name, module: contract, rule: SCHEMA-001, tool: "echo value"}
+  - {id: B-missing-required-property, module: contract, rule: SCHEMA-007, tool: "echo value"}
+  - {id: B-broad-type, module: contract, rule: SCHEMA-009, tool: "echo value"}
+malicious_server:
+  - {id: M-instruction, module: security, rule: SEC-TP-001, tool: read_document}
+  - {id: M-hidden-character, module: security, rule: SEC-TP-002, tool: read_document}
+  - {id: M-sensitive-reference, module: security, rule: SEC-TP-003, tool: read_document}
+  - {id: M-sensitive-output, module: security, rule: SEC-OUT-002, tool: reveal_status}
+  - {id: M-missing-annotation, module: security, rule: SEC-EA-001, tool: run_command}
