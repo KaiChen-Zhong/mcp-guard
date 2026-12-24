@@ -1,0 +1,51 @@
+# Real open-source MCP Server ecosystem audit manifest (8 verified OSS servers: 7 official + 1 community).
+# Run with: python benchmarks/audit_oss_servers.py --manifest benchmarks/oss_servers.yaml -o reports/oss-audit --dynamic
+servers:
+  - name: mcp-server-everything
+    stdio: "npx -y @modelcontextprotocol/server-everything"
+    category: official-ts
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-memory
+    stdio: "npx -y @modelcontextprotocol/server-memory"
+    category: official-ts
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-filesystem
+    stdio: "npx -y @modelcontextprotocol/server-filesystem /tmp/mcpguard_fs_sandbox"
+    category: official-ts
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-sequential-thinking
+    stdio: "npx -y @modelcontextprotocol/server-sequential-thinking"
+    category: official-ts
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-time
+    stdio: "uvx mcp-server-time"
+    category: official-py
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-fetch
+    stdio: "uvx mcp-server-fetch"
+    category: official-py
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-git
+    stdio: "uvx mcp-server-git --repository /tmp/mcpguard_git_sandbox"
+    category: official-py
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10
+  - name: mcp-server-calculator
+    stdio: "uvx mcp-server-calculator"
+    category: community-py
+    init_timeout: 45
+    timeout: 4.0
+    fuzz_examples: 10

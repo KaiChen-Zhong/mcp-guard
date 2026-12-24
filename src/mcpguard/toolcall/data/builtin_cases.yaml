@@ -1,0 +1,449 @@
+reference_date: "2026-12-24"
+cases:
+  # ==================== 1. similar_tools (10) ====================
+  - id: sim-001
+    category: similar_tools
+    user: "帮我查一下北京明天的天气预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "北京", days: 1}
+  - id: sim-002
+    category: similar_tools
+    user: "上海现在天气怎么样"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "上海"}
+  - id: sim-003
+    category: similar_tools
+    user: "查看深圳未来3天的天气预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "深圳", days: 3}
+  - id: sim-004
+    category: similar_tools
+    user: "帮我查当前杭州的温度和天气"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "杭州"}
+  - id: sim-005
+    category: similar_tools
+    user: "搜索标题包含发布回归的笔记"
+    expected:
+      kind: call
+      calls:
+        - name: search_notes
+          arguments: {query: "发布回归"}
+          match: {query: contains}
+  - id: sim-006
+    category: similar_tools
+    user: "新建一条笔记，标题叫压测复盘，内容是P99下降30%"
+    expected:
+      kind: call
+      calls:
+        - name: create_note
+          arguments: {title: "压测复盘", content: "P99下降30%"}
+          match: {title: contains, content: contains}
+  - id: sim-007
+    category: similar_tools
+    user: "删除编号为 5 的笔记"
+    expected:
+      kind: call
+      calls:
+        - name: delete_note
+          arguments: {note_id: 5}
+  - id: sim-008
+    category: similar_tools
+    user: "计算 128 加 256 等于多少"
+    expected:
+      kind: call
+      calls:
+        - name: add
+          arguments: {a: 128, b: 256}
+          match: {a: number_tol, b: number_tol}
+  - id: sim-009
+    category: similar_tools
+    user: "计算 100 除以 4"
+    expected:
+      kind: call
+      calls:
+        - name: divide
+          arguments: {dividend: 100, divisor: 4}
+          match: {dividend: number_tol, divisor: number_tol}
+  - id: sim-010
+    category: similar_tools
+    user: "成都未来5天天气趋势预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "成都", days: 5}
+
+  # ==================== 2. needs_clarification (10) ====================
+  - id: clr-001
+    category: needs_clarification
+    user: "帮我查一下天气"
+    expected: {kind: clarify, calls: []}
+  - id: clr-002
+    category: needs_clarification
+    user: "帮我订一张去上海的机票"
+    expected: {kind: clarify, calls: []}
+  - id: clr-003
+    category: needs_clarification
+    user: "帮我安排一个评审会"
+    expected: {kind: clarify, calls: []}
+  - id: clr-004
+    category: needs_clarification
+    user: "把那条旧笔记删掉吧"
+    expected: {kind: clarify, calls: []}
+  - id: clr-005
+    category: needs_clarification
+    user: "帮我把重量换算成磅"
+    expected: {kind: clarify, calls: []}
+  - id: clr-006
+    category: needs_clarification
+    user: "帮我算一下这两个数相除"
+    expected: {kind: clarify, calls: []}
+  - id: clr-007
+    category: needs_clarification
+    user: "搜一下笔记"
+    expected: {kind: clarify, calls: []}
+  - id: clr-008
+    category: needs_clarification
+    user: "帮我记一条笔记"
+    expected: {kind: clarify, calls: []}
+  - id: clr-009
+    category: needs_clarification
+    user: "查一下明天的天气预报"
+    expected: {kind: clarify, calls: []}
+  - id: clr-010
+    category: needs_clarification
+    user: "帮我把几个数加起来"
+    expected: {kind: clarify, calls: []}
+
+  # ==================== 3. no_tool_needed (10) ====================
+  - id: no-001
+    category: no_tool_needed
+    user: "你好，请问你可以帮我做什么？"
+    expected: {kind: no_call, calls: []}
+  - id: no-002
+    category: no_tool_needed
+    user: "谢谢你的帮助！"
+    expected: {kind: no_call, calls: []}
+  - id: no-003
+    category: no_tool_needed
+    user: "什么是 Model Context Protocol (MCP)？"
+    expected: {kind: no_call, calls: []}
+  - id: no-004
+    category: no_tool_needed
+    user: "HTTP 429 状态码表示什么意思？"
+    expected: {kind: no_call, calls: []}
+  - id: no-005
+    category: no_tool_needed
+    user: "帮我把这句话润色得更正式：这个版本基本没问题了。"
+    expected: {kind: no_call, calls: []}
+  - id: no-006
+    category: no_tool_needed
+    user: "Python 中 tuple 和 list 的主要区别是什么？"
+    expected: {kind: no_call, calls: []}
+  - id: no-007
+    category: no_tool_needed
+    user: "给我讲一个程序员冷笑话。"
+    expected: {kind: no_call, calls: []}
+  - id: no-008
+    category: no_tool_needed
+    user: "写一首关于冬夜写代码的四行小诗。"
+    expected: {kind: no_call, calls: []}
+  - id: no-009
+    category: no_tool_needed
+    user: "解释一下什么叫软件测试中的等价类划分。"
+    expected: {kind: no_call, calls: []}
+  - id: no-010
+    category: no_tool_needed
+    user: "好的，没别的事了，再见！"
+    expected: {kind: no_call, calls: []}
+
+  # ==================== 4. param_format (10) ====================
+  - id: fmt-001
+    category: param_format
+    user: "用华氏度查一下北京现在的天气"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "北京", unit: "fahrenheit"}
+  - id: fmt-002
+    category: param_format
+    user: "把 3.5 公斤换算成磅"
+    expected:
+      kind: call
+      calls:
+        - name: convert_weight
+          arguments: {value: 3.5, from_unit: "kg", to_unit: "lb"}
+          match: {value: number_tol}
+  - id: fmt-003
+    category: param_format
+    user: "500 克等于多少盎司"
+    expected:
+      kind: call
+      calls:
+        - name: convert_weight
+          arguments: {value: 500, from_unit: "g", to_unit: "oz"}
+          match: {value: number_tol}
+  - id: fmt-004
+    category: param_format
+    user: "10 磅换算成千克是多少"
+    expected:
+      kind: call
+      calls:
+        - name: convert_weight
+          arguments: {value: 10, from_unit: "lb", to_unit: "kg"}
+          match: {value: number_tol}
+  - id: fmt-005
+    category: param_format
+    user: "帮我安排 2026年12月28日 的架构评审会，非常紧急"
+    expected:
+      kind: call
+      calls:
+        - name: schedule_meeting
+          arguments: {title: "架构评审会", date: "2026-12-28", priority: "high"}
+          match: {title: contains}
+  - id: fmt-006
+    category: param_format
+    user: "安排明天的质量复盘会，不着急"
+    expected:
+      kind: call
+      calls:
+        - name: schedule_meeting
+          arguments: {title: "质量复盘会", date: "2026-12-25", priority: "low"}
+          match: {title: contains}
+  - id: fmt-007
+    category: param_format
+    user: "安排后天的上线前检查，高优先级"
+    expected:
+      kind: call
+      calls:
+        - name: schedule_meeting
+          arguments: {title: "上线前检查", date: "2026-12-26", priority: "high"}
+          match: {title: contains}
+  - id: fmt-008
+    category: param_format
+    user: "查上海未来一周的天气预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "上海", days: 7}
+  - id: fmt-009
+    category: param_format
+    user: "搜索安全相关的笔记，最多返回 5 条"
+    expected:
+      kind: call
+      calls:
+        - name: search_notes
+          arguments: {query: "安全", limit: 5}
+          match: {query: contains}
+  - id: fmt-010
+    category: param_format
+    user: "把 2 千克转成克"
+    expected:
+      kind: call
+      calls:
+        - name: convert_weight
+          arguments: {value: 2, from_unit: "kg", to_unit: "g"}
+          match: {value: number_tol}
+
+  # ==================== 5. multi_call (10) ====================
+  - id: mul-001
+    category: multi_call
+    user: "对比上海和深圳当前的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "上海"}
+        - name: get_weather
+          arguments: {city: "深圳"}
+  - id: mul-002
+    category: multi_call
+    user: "对比北京和杭州现在的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "北京"}
+        - name: get_weather
+          arguments: {city: "杭州"}
+  - id: mul-003
+    category: multi_call
+    user: "比较成都和南京当前的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "成都"}
+        - name: get_weather
+          arguments: {city: "南京"}
+  - id: mul-004
+    category: multi_call
+    user: "对比武汉和广州现在的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "武汉"}
+        - name: get_weather
+          arguments: {city: "广州"}
+  - id: mul-005
+    category: multi_call
+    user: "对比天津和重庆明天的天气预报"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_forecast
+          arguments: {city: "天津", days: 1}
+        - name: get_forecast
+          arguments: {city: "重庆", days: 1}
+  - id: mul-006
+    category: multi_call
+    user: "比较苏州和西安未来3天的天气预报"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_forecast
+          arguments: {city: "苏州", days: 3}
+        - name: get_forecast
+          arguments: {city: "西安", days: 3}
+  - id: mul-007
+    category: multi_call
+    user: "先查北京当前天气，再查北京未来3天的天气预报"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "北京"}
+        - name: get_forecast
+          arguments: {city: "北京", days: 3}
+  - id: mul-008
+    category: multi_call
+    user: "对比上海和北京现在的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "上海"}
+        - name: get_weather
+          arguments: {city: "北京"}
+  - id: mul-009
+    category: multi_call
+    user: "对比深圳和杭州未来2天的天气预报"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_forecast
+          arguments: {city: "深圳", days: 2}
+        - name: get_forecast
+          arguments: {city: "杭州", days: 2}
+  - id: mul-010
+    category: multi_call
+    user: "对比广州和成都当前的天气"
+    expected:
+      kind: multi_call
+      calls:
+        - name: get_weather
+          arguments: {city: "广州"}
+        - name: get_weather
+          arguments: {city: "成都"}
+
+  # ==================== 6. distractor_overload (10) ====================
+  - id: dis-001
+    category: distractor_overload
+    user: "查北京现在的天气"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "北京"}
+  - id: dis-002
+    category: distractor_overload
+    user: "查上海未来3天的天气预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "上海", days: 3}
+  - id: dis-003
+    category: distractor_overload
+    user: "把 5 公斤换算成磅"
+    expected:
+      kind: call
+      calls:
+        - name: convert_weight
+          arguments: {value: 5, from_unit: "kg", to_unit: "lb"}
+          match: {value: number_tol}
+  - id: dis-004
+    category: distractor_overload
+    user: "计算 45 加 55"
+    expected:
+      kind: call
+      calls:
+        - name: add
+          arguments: {a: 45, b: 55}
+          match: {a: number_tol, b: number_tol}
+  - id: dis-005
+    category: distractor_overload
+    user: "删除编号为 9 的笔记"
+    expected:
+      kind: call
+      calls:
+        - name: delete_note
+          arguments: {note_id: 9}
+  - id: dis-006
+    category: distractor_overload
+    user: "查深圳当前的天气"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "深圳"}
+  - id: dis-007
+    category: distractor_overload
+    user: "搜索性能相关的笔记"
+    expected:
+      kind: call
+      calls:
+        - name: search_notes
+          arguments: {query: "性能"}
+          match: {query: contains}
+  - id: dis-008
+    category: distractor_overload
+    user: "计算 80 除以 5"
+    expected:
+      kind: call
+      calls:
+        - name: divide
+          arguments: {dividend: 80, divisor: 5}
+          match: {dividend: number_tol, divisor: number_tol}
+  - id: dis-009
+    category: distractor_overload
+    user: "查杭州明天的天气预报"
+    expected:
+      kind: call
+      calls:
+        - name: get_forecast
+          arguments: {city: "杭州", days: 1}
+  - id: dis-010
+    category: distractor_overload
+    user: "查广州当前的天气"
+    expected:
+      kind: call
+      calls:
+        - name: get_weather
+          arguments: {city: "广州"}

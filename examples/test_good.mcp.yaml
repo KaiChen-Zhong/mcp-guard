@@ -5,4 +5,16 @@ cases:
     call: {tool: add, arguments: {a: 1, b: 2}}
     expect:
       is_error: false
-      structured: {result: 3}
+      structured: {result: 3.0}
+      max_latency_ms: 500
+  - name: convert weight kg to lb
+    call: {tool: convert_weight, arguments: {value: 2, from_unit: kg, to_unit: lb}}
+    expect:
+      is_error: false
+      text_contains: "4.4092"
+      max_latency_ms: 500
+  - name: divide by zero returns tool error
+    call: {tool: divide, arguments: {dividend: 10, divisor: 0}}
+    expect:
+      is_error: true
+      text_contains: "zero"

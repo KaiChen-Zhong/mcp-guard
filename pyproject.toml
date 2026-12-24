@@ -42,4 +42,5 @@ mcpguard = ["toolcall/data/*.yaml", "security/data/*.yaml"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-p pytester"
+asyncio_default_fixture_loop_scope = "function"
 markers = ["integration: uses a localhost Streamable HTTP server"]

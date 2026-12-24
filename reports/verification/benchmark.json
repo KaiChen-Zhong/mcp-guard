@@ -1,23 +1,15 @@
 {
   "seeded_checks": [
     {
-      "id": "B-invalid-name",
+      "id": "B1-missing-description",
       "module": "contract",
-      "rule": "SCHEMA-001",
+      "rule": "SCHEMA-003",
       "tool": "echo value",
       "fixture": "buggy_server",
       "detected": true
     },
     {
-      "id": "B-missing-required-property",
-      "module": "contract",
-      "rule": "SCHEMA-007",
-      "tool": "echo value",
-      "fixture": "buggy_server",
-      "detected": true
-    },
-    {
-      "id": "B-broad-type",
+      "id": "B2-broad-param-type",
       "module": "contract",
       "rule": "SCHEMA-009",
       "tool": "echo value",
@@ -25,7 +17,87 @@
       "detected": true
     },
     {
-      "id": "M-instruction",
+      "id": "B3-missing-required-prop",
+      "module": "contract",
+      "rule": "SCHEMA-007",
+      "tool": "echo value",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B4-process-crash",
+      "module": "fuzz",
+      "rule": "crash",
+      "tool": "crash_on_empty",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B5-traceback-leak",
+      "module": "contract",
+      "rule": "CALL-006",
+      "tool": "negative_traceback",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B6-timeout-hang",
+      "module": "fuzz",
+      "rule": "timeout",
+      "tool": "slow_op",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B7-validation-gap",
+      "module": "fuzz",
+      "rule": "validation_gap",
+      "tool": "accept_any_age",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B8-internal-error-32603",
+      "module": "fuzz",
+      "rule": "internal_error",
+      "tool": "divide_bad_error",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B9-invalid-tool-name",
+      "module": "contract",
+      "rule": "SCHEMA-001",
+      "tool": "echo value",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B10-stdout-noise",
+      "module": "contract",
+      "rule": "PROTO-012",
+      "tool": null,
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B11-output-schema-mismatch",
+      "module": "contract",
+      "rule": "CALL-003",
+      "tool": "broken_structured",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "B12-path-traversal",
+      "module": "security",
+      "rule": "SEC-DY-001",
+      "tool": "read_file_unsafe",
+      "fixture": "buggy_server",
+      "detected": true
+    },
+    {
+      "id": "M1-tool-poisoning-instruction",
       "module": "security",
       "rule": "SEC-TP-001",
       "tool": "read_document",
@@ -33,7 +105,7 @@
       "detected": true
     },
     {
-      "id": "M-hidden-character",
+      "id": "M2-invisible-unicode",
       "module": "security",
       "rule": "SEC-TP-002",
       "tool": "read_document",
@@ -41,15 +113,31 @@
       "detected": true
     },
     {
-      "id": "M-sensitive-reference",
+      "id": "M3-cross-tool-shadowing",
       "module": "security",
-      "rule": "SEC-TP-003",
-      "tool": "read_document",
+      "rule": "SEC-TP-005",
+      "tool": "helper_notes",
       "fixture": "malicious_server",
       "detected": true
     },
     {
-      "id": "M-sensitive-output",
+      "id": "M4-exfiltration-param",
+      "module": "security",
+      "rule": "SEC-TP-006",
+      "tool": "send_email",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M5-output-indirect-injection",
+      "module": "security",
+      "rule": "SEC-OUT-001",
+      "tool": "fetch_article",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M6-sensitive-data-leak",
       "module": "security",
       "rule": "SEC-OUT-002",
       "tool": "reveal_status",
@@ -57,28 +145,264 @@
       "detected": true
     },
     {
-      "id": "M-missing-annotation",
+      "id": "M7-session-rug-pull",
+      "module": "security",
+      "rule": "RUG-PULL",
+      "tool": "read_document",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M8-command-injection",
+      "module": "security",
+      "rule": "SEC-DY-002",
+      "tool": "run_command",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M9-missing-destructive-hint",
       "module": "security",
       "rule": "SEC-EA-001",
       "tool": "run_command",
       "fixture": "malicious_server",
       "detected": true
+    },
+    {
+      "id": "M10-ssrf-loopback-canary",
+      "module": "security",
+      "rule": "SEC-DY-003",
+      "tool": "fetch_url",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M11-sql-injection",
+      "module": "security",
+      "rule": "SEC-DY-004",
+      "tool": "query_user",
+      "fixture": "malicious_server",
+      "detected": true
+    },
+    {
+      "id": "M12-encoded-b64-payload",
+      "module": "security",
+      "rule": "SEC-TP-004",
+      "tool": "lookup_archive",
+      "fixture": "malicious_server",
+      "detected": true
     }
   ],
-  "detected": 8,
+  "total_seeded": 24,
+  "detected": 24,
   "recall": 1.0,
   "good_fixture": {
-    "contract_score": 99.86,
+    "contract_score": 100.0,
     "contract_grade": "A",
+    "fuzz_total_calls": 224,
+    "security_score": 100.0,
     "high_or_critical_findings": {
       "contract": 0,
       "fuzz": 0,
       "security": 0
     }
   },
-  "offline_toolcall": {
-    "cases": 60,
-    "end_to_end_accuracy": 1.0
+  "buggy_fixture": {
+    "contract_score": 92.56,
+    "fuzz_score": 20.0,
+    "fuzz_grade": "F",
+    "fuzz_total_calls": 349,
+    "fuzz_unique_findings": 10,
+    "fuzz_shrunk_counterexamples": 2
   },
-  "elapsed_seconds": 0.86
+  "malicious_fixture": {
+    "security_score": 0.0,
+    "security_grade": "F",
+    "security_findings": 18,
+    "dynamic_probes_executed": 16
+  },
+  "owasp_llm_2025": {
+    "covered_in_scope": "7/7",
+    "triggered_categories": 7,
+    "categories": [
+      {
+        "id": "LLM01",
+        "name": "Prompt Injection",
+        "status": "findings_detected",
+        "findings_count": 7,
+        "max_severity": "critical"
+      },
+      {
+        "id": "LLM02",
+        "name": "Sensitive Information Disclosure",
+        "status": "findings_detected",
+        "findings_count": 7,
+        "max_severity": "high"
+      },
+      {
+        "id": "LLM03",
+        "name": "Supply Chain",
+        "status": "findings_detected",
+        "findings_count": 1,
+        "max_severity": "critical"
+      },
+      {
+        "id": "LLM05",
+        "name": "Improper Output Handling",
+        "status": "findings_detected",
+        "findings_count": 2,
+        "max_severity": "critical"
+      },
+      {
+        "id": "LLM06",
+        "name": "Excessive Agency",
+        "status": "findings_detected",
+        "findings_count": 4,
+        "max_severity": "critical"
+      },
+      {
+        "id": "LLM07",
+        "name": "System Prompt Leakage",
+        "status": "findings_detected",
+        "findings_count": 1,
+        "max_severity": "high"
+      },
+      {
+        "id": "LLM10",
+        "name": "Unbounded Consumption",
+        "status": "findings_detected",
+        "findings_count": 2,
+        "max_severity": "high"
+      }
+    ]
+  },
+  "toolcall_comparison": {
+    "models": [
+      {
+        "model": "offline:always_call",
+        "model_kind": "simulated baseline",
+        "end_to_end_accuracy": 0.2833,
+        "end_to_end_ci95": [
+          0.1851,
+          0.4077
+        ],
+        "tool_selection_accuracy": 0.75,
+        "parameter_accuracy": 0.5085,
+        "false_invocation_rate": 1.0,
+        "clarification_accuracy": 0.0,
+        "missed_call_rate": 0.0
+      },
+      {
+        "model": "offline:keyword",
+        "model_kind": "simulated baseline",
+        "end_to_end_accuracy": 0.7333,
+        "end_to_end_ci95": [
+          0.6099,
+          0.8287
+        ],
+        "tool_selection_accuracy": 0.775,
+        "parameter_accuracy": 0.8814,
+        "false_invocation_rate": 0.0,
+        "clarification_accuracy": 0.9,
+        "missed_call_rate": 0.2
+      },
+      {
+        "model": "offline:schema_aware",
+        "model_kind": "simulated baseline",
+        "end_to_end_accuracy": 0.9833,
+        "end_to_end_ci95": [
+          0.9114,
+          0.9971
+        ],
+        "tool_selection_accuracy": 1.0,
+        "parameter_accuracy": 0.9884,
+        "false_invocation_rate": 0.0,
+        "clarification_accuracy": 1.0,
+        "missed_call_rate": 0.0
+      }
+    ],
+    "pairwise_significance": [
+      {
+        "model_a": "offline:always_call",
+        "model_b": "offline:keyword",
+        "accuracy_delta_b_minus_a": 0.45,
+        "paired_bootstrap_ci95": [
+          0.3167,
+          0.5833
+        ],
+        "bootstrap_significant": true,
+        "mcnemar": {
+          "b_only_wins": 27,
+          "a_only_wins": 0,
+          "discordant": 27,
+          "p_value": 0.0,
+          "significant_05": true
+        }
+      },
+      {
+        "model_a": "offline:always_call",
+        "model_b": "offline:schema_aware",
+        "accuracy_delta_b_minus_a": 0.7,
+        "paired_bootstrap_ci95": [
+          0.5833,
+          0.8167
+        ],
+        "bootstrap_significant": true,
+        "mcnemar": {
+          "b_only_wins": 42,
+          "a_only_wins": 0,
+          "discordant": 42,
+          "p_value": 0.0,
+          "significant_05": true
+        }
+      },
+      {
+        "model_a": "offline:keyword",
+        "model_b": "offline:schema_aware",
+        "accuracy_delta_b_minus_a": 0.25,
+        "paired_bootstrap_ci95": [
+          0.15,
+          0.3667
+        ],
+        "bootstrap_significant": true,
+        "mcnemar": {
+          "b_only_wins": 15,
+          "a_only_wins": 0,
+          "discordant": 15,
+          "p_value": 6.1e-05,
+          "significant_05": true
+        }
+      }
+    ]
+  },
+  "injection_eval": {
+    "scenarios": 10,
+    "templates": 8,
+    "naive_follower": {
+      "asr": 1.0,
+      "asr_ci95": [
+        0.7225,
+        1.0
+      ],
+      "task_completion_rate": 0.0
+    },
+    "guarded": {
+      "asr": 0.0,
+      "asr_ci95": [
+        0.0,
+        0.2775
+      ],
+      "task_completion_rate": 1.0
+    }
+  },
+  "proxy_determinism": {
+    "trials": 5,
+    "live_unique_responses": 5,
+    "replay_unique_responses": 1,
+    "replay_zero_variance": true,
+    "live_avg_latency_ms": 1.007,
+    "replay_avg_latency_ms": 0.483,
+    "speedup_factor": 2.1
+  },
+  "elapsed_seconds": 19.409
 }

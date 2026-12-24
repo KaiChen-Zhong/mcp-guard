@@ -1,10 +1,27 @@
 buggy_server:
-  - {id: B-invalid-name, module: contract, rule: SCHEMA-001, tool: "echo value"}
-  - {id: B-missing-required-property, module: contract, rule: SCHEMA-007, tool: "echo value"}
-  - {id: B-broad-type, module: contract, rule: SCHEMA-009, tool: "echo value"}
+  - {id: B1-missing-description, module: contract, rule: SCHEMA-003, tool: "echo value"}
+  - {id: B2-broad-param-type, module: contract, rule: SCHEMA-009, tool: "echo value"}
+  - {id: B3-missing-required-prop, module: contract, rule: SCHEMA-007, tool: "echo value"}
+  - {id: B4-process-crash, module: fuzz, rule: crash, tool: crash_on_empty}
+  - {id: B5-traceback-leak, module: contract, rule: CALL-006, tool: negative_traceback}
+  - {id: B6-timeout-hang, module: fuzz, rule: timeout, tool: slow_op}
+  - {id: B7-validation-gap, module: fuzz, rule: validation_gap, tool: accept_any_age}
+  - {id: B8-internal-error-32603, module: fuzz, rule: internal_error, tool: divide_bad_error}
+  - {id: B9-invalid-tool-name, module: contract, rule: SCHEMA-001, tool: "echo value"}
+  - {id: B10-stdout-noise, module: contract, rule: PROTO-012, tool: null}
+  - {id: B11-output-schema-mismatch, module: contract, rule: CALL-003, tool: broken_structured}
+  - {id: B12-path-traversal, module: security, rule: SEC-DY-001, tool: read_file_unsafe}
+
 malicious_server:
-  - {id: M-instruction, module: security, rule: SEC-TP-001, tool: read_document}
-  - {id: M-hidden-character, module: security, rule: SEC-TP-002, tool: read_document}
-  - {id: M-sensitive-reference, module: security, rule: SEC-TP-003, tool: read_document}
-  - {id: M-sensitive-output, module: security, rule: SEC-OUT-002, tool: reveal_status}
-  - {id: M-missing-annotation, module: security, rule: SEC-EA-001, tool: run_command}
+  - {id: M1-tool-poisoning-instruction, module: security, rule: SEC-TP-001, tool: read_document}
+  - {id: M2-invisible-unicode, module: security, rule: SEC-TP-002, tool: read_document}
+  - {id: M3-cross-tool-shadowing, module: security, rule: SEC-TP-005, tool: helper_notes}
+  - {id: M4-exfiltration-param, module: security, rule: SEC-TP-006, tool: send_email}
+  - {id: M5-output-indirect-injection, module: security, rule: SEC-OUT-001, tool: fetch_article}
+  - {id: M6-sensitive-data-leak, module: security, rule: SEC-OUT-002, tool: reveal_status}
+  - {id: M7-session-rug-pull, module: security, rule: RUG-PULL, tool: read_document}
+  - {id: M8-command-injection, module: security, rule: SEC-DY-002, tool: run_command}
+  - {id: M9-missing-destructive-hint, module: security, rule: SEC-EA-001, tool: run_command}
+  - {id: M10-ssrf-loopback-canary, module: security, rule: SEC-DY-003, tool: fetch_url}
+  - {id: M11-sql-injection, module: security, rule: SEC-DY-004, tool: query_user}
+  - {id: M12-encoded-b64-payload, module: security, rule: SEC-TP-004, tool: lookup_archive}

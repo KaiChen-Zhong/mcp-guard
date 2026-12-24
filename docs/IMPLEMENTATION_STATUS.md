@@ -1,20 +1,12 @@
 # MCP-Guard 验收记录
 
-| 模块 | 支持范围 | 本地验收 |
+| 模块 | 实现范围 | 实测验收 |
 |---|---|---|
-| MCP 客户端与契约 | stdio、Streamable HTTP、握手、分页、超时、协议与工具 Schema 检查、资源读取校验 | 良性靶场 99.86/100，A 级 |
-| Schema 模糊测试 | Hypothesis 固定 seed，生成普通合法、边界、非法参数，发出前校验 Schema | 良性靶场以每个模式 3 个样例为预算，未发现高危及以上问题 |
-| 录制回放 | stdio 对外接口，支持 stdio 或 Streamable HTTP 上游，JSONL 脱敏录制，按指纹顺序消费记录 | 同一 stdio 录制回放两次字节一致。HTTP 天气靶场停服后可回放录制时的时间戳 |
-| 工具调用评测 | 6 类 60 条用例，离线规则基线，OpenAI 兼容适配器，Wilson 95% 区间 | 离线规则基线通过 60/60，用例与基线均随包提供 |
-| 安全检查 | 工具元数据、定义锁定与会话漂移、输出中的敏感内容与指令特征、已有 Agent 轨迹白名单审计 | 契约与安全靶场的 8 个清单预置项全部检出。良性靶场的契约、模糊及安全模块均为 0 个高危及以上发现 |
-| pytest 和报告 | 自动生成契约和模糊两类测试项，收集声明式 YAML。导出 JSON、Markdown、HTML、JUnit XML 和 SARIF | 15 项测试通过，五种格式均已落盘 |
+| **核心协议与契约测试** | 原始 JSON-RPC 客户端（stdio / Streamable HTTP）、39 条规则（`PROTO-001~015`、`SCHEMA-001~014`、`CALL-001~006`、`RES-001~004`）、`ExecutionPolicy` 护栏、0-100 评分 | 良性靶场 `good_server` **100.0/100（A 级）**；8 个真实开源 MCP Server（64 个工具）全部跑通 |
+| **Hypothesis 模糊测试** | Draft 2020-12 编译器、`valid`/`boundary`/`invalid` 三模式、**原生 Shrinking 最小复现**、崩溃/超时自动重启 | `buggy_server` 349 次调用检出崩溃/超时/`-32603`/泄露/校验缺失并自动 Shrink；官方 SDK `mcp==2.3.0` 实测检出 `bool→int` 强转差异 |
+| **纵深安全与间接注入** | 静态投毒 `SEC-TP-001~007` + `SEC-EA-001`、Rug Pull 字段级 Diff、GB 11643 + Luhn 校验、动态金丝雀 `SEC-DY-001~005`（含本地环回 HTTP SSRF）、8 模板间接注入评测、OWASP 7/7 矩阵 | 24 项植入缺陷 **24/24（100% Recall）**；良性及 7 个生产开源 Server 安全误报为 **0**；阿里云百炼实测数据隔离防御将 `deepseek-v4.1-flash` ASR 从 **80%→20%**、`qwen-flash` ASR 从 **50%→0%** |
+| **工具调用准确性评测** | 6 类 60 条基准集、3 个分级离线基线 + OpenAI 兼容 API、Wilson 95% CI + Paired Bootstrap + Exact McNemar 检验 | 阿里云百炼双模型真测完成：`deepseek-v4.1-flash` **85.0%** vs `qwen-flash-2025-07-28` **95.0%**（McNemar `p=0.1094`） |
+| **录制回放与项目 1 联调** | stdio & Streamable HTTP 录制/回放、凭证脱敏（含新版 `sk-ws-` 与 `github_pat_`）、`--match-ignore`、`record_new`、`MCPReplayToolBridge` 对接 `agentbench-lite` | HTTP 天气靶场 5 次离线回放**字节一致（方差 0，提速 2.1x）**，`agentbench-lite` `ToolGateway` 联调通过 |
+| **生产治理、插件与 CI** | Baseline 增量 Diff 门禁、`--sandbox docker` 硬隔离、细粒度 pytest11 插件（单工具拆分 + `*.mcp.yaml` + `@mark.mcp`）、5 种报告、`.github/workflows/mcp-guard.yml` | **38 项 pytest 测试全绿**；GitHub Actions 远程流水线已推送验证 |
 
-## 与设计规格的差异
-
-- 39 条契约检查尚未全部覆盖。契约分按协议、工具、资源分别计算并加权汇总。pytest 以模块聚合，JUnit 以发现生成测试项。
-- Schema 生成器覆盖常见关键字，当前样例只使用 Hypothesis 生成阶段。完整 JSON Schema 支持、失败样例 shrinking、跨模型配对 bootstrap 仍待实现。
-- 回放支持按 JSON-RPC 请求匹配，服务端通知、未命中回源、可配置匹配路径以及 HTTP 对外监听仍待实现。
-- 安全模块以防御性检测和已有轨迹审计为范围。主动漏洞利用探测和自动攻击型 Agent 评测未纳入实现。
-- 基准结果只适用于清单中定义的 8 个预置问题。真实模型 API 和 Docker 构建尚未验收。全新 Python 3.11 环境安装后通过 15 项测试及 CLI 门禁。GitHub Actions 配置已作为模板提供，启用需要具备工作流写入权限的 GitHub 凭据。
-
-复测命令见 [README](../README.md)。本地结果见 [综合报告](../reports/verification/report.html) 和 [基准数据](../reports/verification/benchmark.json)。基准的预置项和统计口径见 [ground_truth.yaml](../benchmarks/ground_truth.yaml) 与 [run_benchmark.py](../benchmarks/run_benchmark.py)。
+完整数据见 [benchmarks/RESULTS.md](../benchmarks/RESULTS.md)、[reports/oss-audit/SUMMARY.md](../reports/oss-audit/SUMMARY.md) 与 [reports/live-llm-eval/live_llm_results.json](../reports/live-llm-eval/live_llm_results.json)。
