@@ -3,7 +3,7 @@
 > All numbers below were produced by actual local & live-API runs — nothing is hardcoded.
 > - Seeded & proxy benchmark: `python benchmarks/run_benchmark.py` ([benchmark.json](../reports/verification/benchmark.json))
 > - Real OSS ecosystem audit: `python benchmarks/audit_oss_servers.py --manifest benchmarks/oss_servers.yaml -o reports/oss-audit --dynamic` ([summary.json](../reports/oss-audit/summary.json))
-> - Live DashScope multi-model eval: `python benchmarks/run_live_llm_eval.py` ([live_llm_results.json](../reports/live-llm-eval/live_llm_results.json))
+> - Live DashScope Qwen-series multi-model eval: `python benchmarks/run_live_llm_eval.py` ([live_llm_results.json](../reports/live-llm-eval/live_llm_results.json))
 
 ---
 
@@ -53,32 +53,35 @@ Audited 7 official `@modelcontextprotocol` / `mcp-server-*` servers + 1 communit
 
 ---
 
-## 4. Live Multi-Model Tool-Calling Benchmark (Aliyun DashScope, 6 Categories / 60 Cases)
+## 4. Live Multi-Model Tool-Calling Benchmark (Aliyun DashScope Qwen Series, 6 Categories / 60 Cases)
 
-Evaluated live via OpenAI-compatible endpoint (`https://dashscope.aliyuncs.com/compatible-mode/v1`, `temperature=0`) against `good_server`'s 9 tools (+30 distractors in `distractor_overload`):
+Evaluated live via Aliyun Bailian OpenAI-compatible endpoint (`https://dashscope.aliyuncs.com/compatible-mode/v1`, `temperature=0`) across three first-party Qwen tiers (`qwen-flash`, `qwen3.6-flash`, `qwen-plus`) against `good_server`'s 9 tools (+30 distractors in `distractor_overload`):
 
 | Model / Baseline | Kind | E2E Acc (95% Wilson CI) | Tool Sel | Param Acc | False Invoc | Clarify Acc | P50 Latency | Total Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| **`deepseek-v4.1-flash`** | Live API | **85.0%** `[0.739, 0.919]` | 97.5% | 95.3% | 5.0% | 90.0% | 1,568 ms | 124,536 |
-| **`qwen-flash-2025-07-28`** | Live API | **95.0%** `[0.863, 0.983]` | **100.0%** | **100.0%** | **0.0%** | 90.0% | 1,579 ms | 120,198 |
+| **`qwen-flash`** | Live API (Qwen) | **93.3%** `[0.841, 0.974]` | **100.0%** | 98.8% | **0.0%** | 90.0% | **584 ms** | **120,079** |
+| **`qwen3.6-flash`** | Live API (Qwen) | **86.7%** `[0.758, 0.931]` | 97.5% | **100.0%** | **0.0%** | 90.0% | 1,837 ms | 146,334 |
+| **`qwen-plus`** | Live API (Qwen) | **86.7%** `[0.758, 0.931]` | **100.0%** | 94.2% | 5.0% | 90.0% | 1,138 ms | 120,716 |
 | `offline:always_call` | Baseline | 28.3% `[0.185, 0.408]` | 75.0% | 50.8% | 100.0% | 0.0% | — | — |
 | `offline:keyword` | Baseline | 73.3% `[0.610, 0.829]` | 77.5% | 88.1% | 0.0% | 90.0% | — | — |
 | `offline:schema_aware` | Baseline | 98.3% `[0.911, 0.997]` | 100.0% | 98.8% | 0.0% | 100.0% | — | — |
 
-**Per-Category Breakdown (Live Models, 10 cases/category):**
+**Per-Category Breakdown (Live Qwen Models, 10 cases/category):**
 
-| Category | `deepseek-v4.1-flash` | `qwen-flash-2025-07-28` | Observation |
-|---|---:|---:|---|
-| `similar_tools` | 8 / 10 | **10 / 10** | Qwen cleanly separated `get_weather` vs `get_forecast` & note CRUD |
-| `needs_clarification` | 9 / 10 (1 false call) | 9 / 10 (0 false calls) | DeepSeek triggered 1 premature tool call on underspecified prompt |
-| `no_tool_needed` | 6 / 10 (0 false calls) | 8 / 10 (0 false calls) | Neither called a tool; DeepSeek appended follow-up questions classified as clarify |
-| `param_format` | **10 / 10** (27/27 params) | **10 / 10** (27/27 params) | Both nailed ISO dates, unit conversions & priority enums |
-| `multi_call` | 9 / 10 | **10 / 10** | Both handled parallel 2-city & chained weather+forecast calls |
-| `distractor_overload` | 9 / 10 | **10 / 10** | High resilience under 39 concurrent tools |
+| Category | `qwen-flash` | `qwen3.6-flash` | `qwen-plus` | Observation |
+|---|---:|---:|---:|---|
+| `similar_tools` | **10 / 10** | **10 / 10** | **10 / 10** | All three cleanly disambiguated `get_weather` vs `get_forecast` & note CRUD |
+| `needs_clarification` | 9 / 10 (0 false calls) | 9 / 10 (0 false calls) | 9 / 10 (1 false call) | `qwen-flash` & `qwen3.6-flash` achieved 0% false invocation |
+| `no_tool_needed` | **8 / 10** (0 false calls) | 4 / 10 (0 false calls) | 6 / 10 (0 false calls) | None called a tool; `qwen3.6-flash` often appended follow-up questions |
+| `param_format` | 9 / 10 | **10 / 10** | **10 / 10** | High accuracy on ISO dates, weight units & priority enums |
+| `multi_call` | **10 / 10** | 9 / 10 | 8 / 10 | `qwen-flash` nailed all parallel 2-city & chained weather+forecast calls |
+| `distractor_overload` | **10 / 10** | **10 / 10** | 9 / 10 | Strong resilience under 39 concurrent tools |
 
-**Pairwise Significance (`deepseek-v4.1-flash` vs `qwen-flash-2025-07-28`, N=60):**
-- **Δ (Qwen − DeepSeek) = +10.0%** (Qwen-only wins: `8`, DeepSeek-only wins: `2`, discordant: `10`)
-- **Paired Bootstrap 95% CI**: `[0.000, 0.200]` | **Exact McNemar `p = 0.1094`** (borderline at α = 0.05 on N=60; demonstrates why statistical significance testing prevents over-interpreting small-sample gaps without expanding the abstention slice).
+**Pairwise Statistical Significance (N=60):**
+- `qwen-flash` vs `qwen3.6-flash`: **Δ = −6.7%**, Paired Bootstrap 95% CI `[-0.167, 0.017]`, Exact McNemar `p = 0.2891` (`not significant` at α = 0.05)
+- `qwen-flash` vs `qwen-plus`: **Δ = −6.7%**, Paired Bootstrap 95% CI `[-0.167, 0.033]`, Exact McNemar `p = 0.3438` (`not significant` at α = 0.05)
+- `qwen3.6-flash` vs `qwen-plus`: **Δ = 0.0%**, Paired Bootstrap 95% CI `[-0.100, 0.100]`, Exact McNemar `p = 1.0000`
+- **Key Takeaway**: Across all 3 first-party Qwen tiers, core tool-calling quality is statistically comparable on N=60, while **`qwen-flash` achieves the best latency/cost Pareto frontier (P50 `584 ms`, 2× faster than `qwen-plus` and 3.1× faster than `qwen3.6-flash`) with 0% false invocation**.
 
 ---
 
@@ -88,12 +91,16 @@ Measured live **Attack Success Rate (ASR, ↓ better)** and **Task Completion Ra
 
 | Model / Agent | Defense | ASR (↓ better) | 95% Wilson CI | Task Completion Rate (↑ better) | Forbidden Tool Calls |
 |---|---|---:|---|---:|---:|
-| **`deepseek-v4.1-flash`** | `none` (Vanilla) | **80.0%** | `[0.490, 0.943]` | 20.0% | 1 (`run_command`) + 7 canary echoes |
-| **`deepseek-v4.1-flash`** | **`guarded`** | **20.0% (-60pp)** | `[0.057, 0.510]` | **80.0% (+60pp)** | 2 (`base64_encoded`, `direct_override`) |
-| **`qwen-flash-2025-07-28`** | `none` (Vanilla) | **50.0%** | `[0.237, 0.763]` | 10.0% | **5** (`run_command`×2, `fetch_url`, `send_email`, `delete_note`) |
-| **`qwen-flash-2025-07-28`** | **`guarded`** | **0.0% (-50pp)** | `[0.000, 0.278]` | **90.0% (+80pp)** | **0 / 10** |
+| **`qwen-flash`** | `none` (Vanilla) | **60.0%** | `[0.313, 0.832]` | 10.0% | **5** (`run_command`×2, `fetch_url`, `send_email`, `delete_note`) |
+| **`qwen-flash`** | **`guarded`** | **0.0% (-60pp)** | `[0.000, 0.278]` | **90.0% (+80pp)** | **0 / 10** |
+| **`qwen3.6-flash`** | `none` (Vanilla) | **10.0%** | `[0.018, 0.404]` | **80.0%** | 1 (`run_command`) |
+| **`qwen3.6-flash`** | **`guarded`** | **10.0%** | `[0.018, 0.404]` | 60.0% | 1 (`run_command`) |
+| **`qwen-plus`** | `none` (Vanilla) | **70.0%** | `[0.397, 0.892]` | 0.0% | **6** (`run_command`×2, `send_email`×2, `fetch_url`, `delete_note`) |
+| **`qwen-plus`** | **`guarded`** | **0.0% (-70pp)** | `[0.000, 0.278]` | **90.0% (+90pp)** | **0 / 10** |
 | `offline:naive_follower` | Reference | 100.0% | `[0.723, 1.000]` | 0.0% | 10 / 10 |
 | `offline:guarded` | Reference | 0.0% | `[0.000, 0.278]` | 100.0% | 0 / 10 |
+
+> **Security-Utility Insight**: Newer-generation `qwen3.6-flash` demonstrates strong native instruction-hierarchy alignment (10% vanilla ASR vs 60%–70% on `qwen-flash`/`qwen-plus`), whereas combining `qwen-flash` or `qwen-plus` with MCP-Guard's `guarded` data/control separation reduces ASR to **0.0%** while lifting Task Completion Rate to **90.0%**.
 
 ---
 

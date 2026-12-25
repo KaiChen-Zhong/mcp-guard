@@ -267,7 +267,7 @@ CLI 等价写法：`--stdio "python -m pkg.server"` 或 `--http http://host/mcp`
 | `distractor_overload` | 工具列表中混入 30+ 无关工具 | 依然选对 |
 
 ### 6.3 被测模型适配器
-- `openai_compat`：OpenAI Chat Completions 兼容接口（DeepSeek / Qwen / GLM / vLLM），环境变量 `MCPGUARD_API_KEY`、`MCPGUARD_BASE_URL`、`--model`；MCP 工具 → OpenAI `tools` 格式自动转换（名称、描述、inputSchema → parameters）。
+- `openai_compat`：OpenAI Chat Completions 兼容接口（阿里云百炼通义千问 Qwen 系列 / vLLM 等），环境变量 `MCPGUARD_API_KEY`、`MCPGUARD_BASE_URL`、`--model`；MCP 工具 → OpenAI `tools` 格式自动转换（名称、描述、inputSchema → parameters）。
 - `offline` 基线（无需 API Key，用于 CI 与演示，**报告中明确标注为基线而非真实模型**）：
   - `keyword`：基于工具名/描述与用户句的词重叠选择工具，正则抽参数；
   - `always_call`：总是调用最相似工具（用于展示误调用率指标的意义）。

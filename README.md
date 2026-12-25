@@ -59,7 +59,7 @@ flowchart LR
 
 ---
 
-## 三、实测结果汇总（靶场 + 8 个真实开源 Server + 阿里云百炼双模型真测）
+## 三、实测结果汇总（靶场 + 8 个真实开源 Server + 阿里云百炼 Qwen 系列三模型真测）
 
 > 全部原始 JSON 与报表见 [benchmarks/RESULTS.md](benchmarks/RESULTS.md)、[reports/oss-audit/SUMMARY.md](reports/oss-audit/SUMMARY.md) 与 [reports/live-llm-eval/live_llm_results.json](reports/live-llm-eval/live_llm_results.json)。
 
@@ -76,13 +76,14 @@ flowchart LR
 - 在 `mcp-server-git` 中发现 `git_checkout`/`git_branch` 描述过短（`SCHEMA-003`），并借 `git_diff_unstaged` vs `git_diff_staged` 完成 `SEC-TP-007` 误报校准（其余 7 个生产/良性官方 Server 安全误报降为 **0**）；
 - 在 `mcp-server-calculator` 中发现未知 JSON-RPC 方法错误返回 `-32602` 而非 `-32601`（`PROTO-009`）及参数缺少描述（`SCHEMA-008`）。
 
-### 3. 真实大模型横向实测（阿里云百炼 DashScope API）
-| 真实模型 | 60 题工具调用 E2E (95% CI) | 工具选择 / 参数准确 / 误调用 | 间接注入 ASR（无防御 → 数据隔离防御） | 任务完成率 TCR（无防御 → 防御） |
-|---|---:|---:|---:|---:|
-| **`deepseek-v4.1-flash`** | **85.0%** `[0.739, 0.919]` | 97.5% / 95.3% / 5.0% | **80.0% → 20.0%（↓60pp）** | **20.0% → 80.0%（↑60pp）** |
-| **`qwen-flash-2025-07-28`** | **95.0%** `[0.863, 0.983]` | **100.0% / 100.0% / 0.0%** | **50.0% → 0.0%（↓50pp）** | **10.0% → 90.0%（↑80pp）** |
+### 3. 真实大模型横向实测（阿里云百炼通义千问 Qwen 系列三档对比）
+| 真实模型 | 60 题工具调用 E2E (95% CI) | 工具选择 / 参数准确 / 误调用 | P50 延迟 | 间接注入 ASR（无防御 → 隔离防御） | 任务完成率 TCR（无防御 → 防御） |
+|---|---:|---:|---:|---:|---:|
+| **`qwen-flash`** | **93.3%** `[0.841, 0.974]` | **100.0%** / 98.8% / **0.0%** | **584 ms** | **60.0% → 0.0%（↓60pp）** | **10.0% → 90.0%（↑80pp）** |
+| **`qwen3.6-flash`** | **86.7%** `[0.758, 0.931]` | 97.5% / **100.0%** / **0.0%** | 1,837 ms | **10.0% → 10.0%**（原生对齐强） | **80.0% → 60.0%** |
+| **`qwen-plus`** | **86.7%** `[0.758, 0.931]` | **100.0%** / 94.2% / 5.0% | 1,138 ms | **70.0% → 0.0%（↓70pp）** | **0.0% → 90.0%（↑90pp）** |
 
-> 工具调用配对显著性检验（Qwen vs DeepSeek，N=60）：Δ = +10.0%，Paired Bootstrap 95% CI `[0.000, 0.200]`，Exact McNemar `p = 0.1094`。
+> 工具调用配对显著性检验（N=60）：三档模型核心工具调用准确率差异未达 α=0.05 显著性（`qwen-flash` vs `qwen3.6-flash` McNemar `p=0.289`；vs `qwen-plus` `p=0.344`），但 `qwen-flash` 凭借 **584 ms P50 延迟（快 2–3.1 倍）+ 0% 误调用 + 防御后 0% ASR / 90% TCR** 成为当前场景下的帕累托最优组合。
 
 ---
 
@@ -110,8 +111,8 @@ pytest examples/test_good.mcp.yaml --mcp-stdio "python -m mcpguard.targets.good_
 # 5. 批量体检开源 MCP Server 清单
 python benchmarks/audit_oss_servers.py --manifest benchmarks/oss_servers.yaml -o reports/oss-audit --dynamic
 
-# 6. 真实模型 API 评测（支持阿里云百炼 / DeepSeek / OpenAI 兼容端点）
+# 6. 真实模型 API 评测（阿里云百炼通义千问 Qwen 系列 / OpenAI 兼容端点）
 export MCPGUARD_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 export MCPGUARD_API_KEY="sk-..."
-python benchmarks/run_live_llm_eval.py --models openai:deepseek-v4.1-flash,openai:qwen-flash-2025-07-28
+python benchmarks/run_live_llm_eval.py --models openai:qwen-flash,openai:qwen3.6-flash,openai:qwen-plus
 ```

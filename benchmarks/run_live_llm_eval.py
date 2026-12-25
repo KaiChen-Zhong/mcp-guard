@@ -202,7 +202,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--models",
-        default="openai:deepseek-v4.1-flash,openai:qwen-flash-2025-07-28",
+        default="openai:qwen-flash,openai:qwen3.6-flash,openai:qwen-plus",
     )
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("-o", "--output", default="reports/live-llm-eval")
